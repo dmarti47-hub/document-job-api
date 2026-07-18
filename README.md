@@ -31,6 +31,8 @@ This project was built as a backend engineering portfolio project. It demonstrat
 
 ## Architecture
 
+For a more detailed architecture breakdown, see [docs/architecture.md](docs/architecture.md).
+
 ```text
 Client
   |
@@ -338,6 +340,8 @@ Expected result:
 ```text
 16 passed
 ```
+
+For a complete demo command list, see [docs/demo-commands.md](docs/demo-commands.md).
 
 ---
 
