@@ -451,6 +451,34 @@ Docker Compose makes it easy to run the full backend stack locally, including th
 
 ---
 
+## Screenshots
+
+### Swagger UI
+
+![Swagger UI](docs/screenshots/swagger-ui.png)
+
+### Upload Response
+
+![Upload response](docs/screenshots/upload-response.png)
+
+### Completed Job Result
+
+![Completed job result](docs/screenshots/job-list-completed.png)
+
+### Status Summary Report
+
+![Status summary](docs/screenshots/status-summary.png)
+
+### Test Output
+
+![Test output](docs/screenshots/test-output.png)
+
+### Ruff Output
+
+![Ruff output](docs/screenshots/ruff-output.png)
+
+---
+
 ## Future Improvements
 
 Possible next features:
