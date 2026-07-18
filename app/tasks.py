@@ -1,12 +1,11 @@
 import logging
 import os
-from datetime import datetime
 
 from celery import Celery
 from sqlalchemy.orm import Session
 
 from app.database import SessionLocal
-from app.models import DocumentJob
+from app.models import DocumentJob, utc_now
 
 logger = logging.getLogger(__name__)
 
@@ -49,7 +48,7 @@ def process_document(job_id: str, stored_path: str) -> dict:
 
         job.status = "PROCESSING"
         job.attempt_count += 1
-        job.updated_at = datetime.utcnow()
+        job.updated_at = utc_now()
         db.commit()
 
         logger.info(
@@ -80,7 +79,7 @@ def process_document(job_id: str, stored_path: str) -> dict:
         job.status = "COMPLETED"
         job.result_json = result
         job.error_message = None
-        job.updated_at = datetime.utcnow()
+        job.updated_at = utc_now()
         db.commit()
 
         logger.info(
@@ -102,7 +101,7 @@ def process_document(job_id: str, stored_path: str) -> dict:
         if job is not None:
             job.status = "FAILED"
             job.error_message = str(exc)
-            job.updated_at = datetime.utcnow()
+            job.updated_at = utc_now()
             db.commit()
 
             logger.exception(
