@@ -1,0 +1,10 @@
+fastapi[standard]
+sqlalchemy
+psycopg[binary]
+celery[redis]
+python-multipart
+pydantic
+alembic
+pytest
+httpx
+ruff

@@ -1,0 +1,2 @@
+This is a document for testing filtered job queries.
+It should be processed by the background worker.

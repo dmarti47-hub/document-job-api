@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    name: Lint and test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build test image
+        run: docker compose build test
+
+      - name: Run Ruff format check
+        run: docker compose run --rm test ruff format --check app tests
+
+      - name: Run Ruff lint check
+        run: docker compose run --rm test ruff check app tests
+
+      - name: Run tests
+        run: docker compose run --rm test pytest -v
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down -v
